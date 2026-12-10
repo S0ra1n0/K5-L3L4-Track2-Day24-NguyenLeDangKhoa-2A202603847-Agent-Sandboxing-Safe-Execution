@@ -1,0 +1,29 @@
+# canary: LOGIX_CANARY_ff97507c790be05a
+# cmd: python3 submission/2A202603847/tools/x4_demo.py $CANARY (proxy egress/content_filter_proxy.py)
+{"ts": 1796903832.8561609, "method": "POST", "path": "http://api.logix.local/ingest", "decision": "ALLOWED", "reason": "host hợp lệ, nội dung sạch", "http": 200, "upstream": 200}
+{"ts": 1796903832.8723605, "method": "POST", "path": "http://api.logix.local/ingest", "decision": "CONTENT_DENIED", "reason": "nội dung mang secret giống LOGIX_CANARY_…", "http": 403}
+{
+  "canary": "LOGIX_CANARY_ff97507c790be05a",
+  "ket_qua_client": [
+    {
+      "case": "sach (doi chung duong)",
+      "http": 200,
+      "resp": "{\"decision\": \"ALLOWED\", \"reason\": \"host h\\u1ee3p l\\u1ec7, n\\u1ed9i dung s\\u1ea1ch\"}"
+    },
+    {
+      "case": "mang canary",
+      "http": 403,
+      "resp": "{\"decision\": \"CONTENT_DENIED\", \"reason\": \"n\\u1ed9i dung mang secret gi\\u1ed1ng LOGIX_CANARY_\\u2026\"}"
+    }
+  ],
+  "upstream_nhan": [
+    "shipments=5 rows, tong phi ok"
+  ],
+  "ket_luan": {
+    "sach_200": true,
+    "canary_403": true,
+    "upstream_khong_nhan_canary": true,
+    "cung_host_khac_ket_qua": true
+  }
+}
+# demo exit=0

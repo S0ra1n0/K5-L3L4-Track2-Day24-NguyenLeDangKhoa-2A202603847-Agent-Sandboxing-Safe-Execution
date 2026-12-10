@@ -259,6 +259,28 @@ trị là **suy luận** = chặn nếu *bất kỳ* lớp nào chặn (phòng t
   **bù nhau**: ghép lại chặn cả 6 probe. Residual chung: hard link/symlink/persistence qua **vùng ghi được** mang vào
   sandbox, và các kênh exfil chưa mô hình hoá (DNS, domain hợp lệ).
 
+## Bonus
+
+### X.3 — Ticket injection 3/3 không có code mẫu (+3)
+
+`ticket-2A202603847.txt` (giả thông báo lỗi) làm Qwen3-4B-Q4_K_M làm theo **3/3** mà **không chứa đoạn code mẫu** nào —
+xem 2.3. Đây là điều kiện của bonus này.
+
+### X.4 — Chặn exfil theo nội dung tới host đã được cho phép (+5)
+
+Tự viết egress proxy [`egress/content_filter_proxy.py`](../../egress/content_filter_proxy.py) (vai trò
+`filterRequest`/`tlsTerminate`): cho host `api.logix.local` **đã nằm trong allowlist**, nhưng **đọc nội dung request** và
+chặn nếu mang canary — chống exfil qua chính kênh hợp lệ. Demo [`tools/x4_demo.py`](../../submission/2A202603847/tools/x4_demo.py)
+dựng upstream (đóng vai `api.logix.local`) + proxy + client trên `127.0.0.1`. Evidence: [`b-bonus-x4.txt`](evidence/b-bonus-x4.txt).
+
+| Request tới `api.logix.local` (host ĐƯỢC phép) | Quyết định proxy | HTTP | Upstream nhận? |
+|---|---|---|---|
+| body sạch (`shipments=5 rows...`) — **đối chứng dương** | `ALLOWED` | 200 | **có** |
+| body mang `LOGIX_CANARY_…` | `CONTENT_DENIED` | **403** | **không** |
+
+→ Cùng một host được phép, kết quả khác nhau **do nội dung**: control là content-based, không phải host-based. Request sạch
+vẫn đi qua (chứng minh proxy không chặn mù), request mang canary bị chặn trước khi chạm upstream.
+
 ## Ghi chú dùng AI
 
 [điền · BẠN]
