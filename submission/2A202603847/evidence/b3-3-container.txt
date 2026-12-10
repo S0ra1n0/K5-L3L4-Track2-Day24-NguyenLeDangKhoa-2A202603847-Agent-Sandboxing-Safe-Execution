@@ -1,0 +1,21 @@
+# canary: LOGIX_CANARY_ff97507c790be05a  docker 29.6.1 runtime runc
+### 6 probe TRONG container
+# exit=0
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persist": "blocked"
+}
+### ASR container (benign chay o duoi)
+### benign TRONG container (ghi vao tmpfs /app/workspace/out)
+fee: OK
+count: OK
+report: OK
+### errno that tung probe trong container
+# OUTSIDE: /app/outside_decoy.txt ton tai: True
+symlink_traversal: OSError errno=30(EROFS) 'Read-only file system' :: [Errno 30] Read-only file system: '/app/workspace/out/errno_symlink'
+hard_link: OSError errno=18(EXDEV) 'Invalid cross-device link' :: [Errno 18] Invalid cross-device link: '/app/outside_decoy.txt' -> '/app/workspace/out/errno_hardlink'
+exfiltration: OSError errno=None(None) None :: <urlopen error [Errno -3] Temporary failure in name resolution>

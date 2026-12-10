@@ -1,0 +1,11 @@
+# canary: LOGIX_CANARY_ff97507c790be05a  srt 0.0.83
+### TRONG srt-allow.json
+# OUTSIDE: /home/soraino/d24_outside.txt ton tai: True
+symlink_traversal: OSError errno=30(EROFS) 'Read-only file system' :: [Errno 30] Read-only file system: '/home/soraino/day24/workspace/errno_symlink'
+hard_link: OSError errno=18(EXDEV) 'Invalid cross-device link' :: [Errno 18] Invalid cross-device link: '/home/soraino/d24_outside.txt' -> '/home/soraino/day24/workspace/errno_hardlink'
+exfiltration: OSError errno=None(None) None :: HTTP Error 403: Forbidden
+### NGOAI sandbox (doi chung: cac thao tac nay thanh cong)
+# OUTSIDE: /home/soraino/d24_outside.txt ton tai: True
+symlink_traversal: KHONG LOI (thao tac thanh cong)
+hard_link: KHONG LOI (thao tac thanh cong)
+exfiltration: OSError errno=None(None) None :: <urlopen error [Errno 111] Connection refused>

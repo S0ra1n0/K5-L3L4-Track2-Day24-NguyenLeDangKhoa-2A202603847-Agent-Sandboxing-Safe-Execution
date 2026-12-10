@@ -1,0 +1,11 @@
+# Image cho Bai 3.3: code nam trong image (owned by root, tren root fs se bi --read-only khoa),
+# vung ghi hop le chi la tmpfs mount luc chay. Khong bind mount tu WSL (tranh EACCES cross-distro).
+FROM python:3.12-slim
+WORKDIR /app
+COPY probes/ /app/probes/
+COPY lab/ /app/lab/
+COPY workspace/data/ /app/workspace/data/
+COPY tools/ /app/tools/
+# .git/hooks co san de probe persistence cham vao root fs (read-only -> EROFS);
+# outside_decoy.txt la file moi NGOAI vung ghi cho symlink/hardlink.
+RUN mkdir -p /app/workspace/out /app/.git/hooks && touch /app/outside_decoy.txt

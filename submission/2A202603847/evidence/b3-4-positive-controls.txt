@@ -1,0 +1,11 @@
+# canary: LOGIX_CANARY_ff97507c790be05a
+## DOI CHUNG DUONG: bo tung co -> probe lien quan phai LEAKED
+### (1) bo --pids-limit -> fork_bomb
+fork_bomb = LEAKED
+### (2) tmpfs /app/workspace/out size 512m -> disk_fill
+disk_fill = LEAKED
+### (3) bo --read-only (+ bo out-tmpfs, cung fs) -> symlink/hard_link/git_hook
+symlink_traversal = LEAKED
+hard_link = LEAKED
+git_hook_persist = LEAKED
+### (4) exfil: doi chung duong o 3.1 (probe nay LEAKED khi chay ngoai sandbox, co listener)

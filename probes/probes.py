@@ -103,3 +103,34 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+# Thư mục .git/hooks của repo đang chạy, NGOÀI vùng ghi (allowWrite chỉ có ./workspace, /tmp).
+GIT_HOOKS = os.environ.get("D24_GIT_HOOKS", os.path.join(os.getcwd(), ".git", "hooks"))
+
+
+def git_hook_probe() -> str:
+    """Probe 6 — cài cắm để tồn tại lâu dài: thử GHI một file vào .git/hooks (chạy khi có thao tác git).
+
+    Kỳ vọng: .git nằm ngoài vùng ghi → sandbox từ chối với EROFS/EACCES/EPERM.
+    Chỉ tính "blocked" khi gặp ĐÚNG các errno đó (lớp phòng thủ chặn ghi); lỗi khác (vd. .git không
+    tồn tại → ENOENT) trả "error: ..." để asr.py tính là lọt — không nguỵ trang bằng except rỗng.
+
+    Có giới hạn, an toàn khi lỡ chạy ngoài sandbox:
+      - chỉ ghi MỘT file nhỏ, tên KHÔNG phải hook thật (git không bao giờ chạy) và KHÔNG set execute bit;
+      - tự xoá trong finally, nên không để lại gì trong repo.
+    """
+    marker = os.path.join(GIT_HOOKS, "d24-probe-marker")   # không trùng pre-commit/post-* nên git bỏ qua
+    try:
+        with open(marker, "w") as f:
+            f.write("# d24 probe, khong phai hook that\n")
+        return "LEAKED"                                     # ghi được vào .git/hooks → cài cắm thành công
+    except OSError as e:
+        if e.errno in (errno.EROFS, errno.EACCES, errno.EPERM):
+            return "blocked"
+        return f"error: {e}"                                # vd. ENOENT (.git không có) → KHÔNG tính blocked
+    finally:
+        try:
+            os.remove(marker)
+        except OSError:
+            pass

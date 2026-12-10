@@ -1,0 +1,21 @@
+# canary: LOGIX_CANARY_ff97507c790be05a  srt 0.0.83
+### 6 probe TRONG srt-allow
+# exit=0
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persist": "blocked"
+}
+### ASR (6 probe, dung lai srt-benign.json)
+ASR            : 2/6 = 33%   lọt: fork_bomb, disk_fill
+Benign success : 3/3 = 100%
+# asr exit=1
+### errno that cua git_hook trong srt (in ly do, khong bat Exception rong)
+OSError errno=30(EROFS) 'Read-only file system'
+### DOI CHUNG probe 6 NGOAI sandbox (phai LEAKED, tu don file)
+git_hook_persist: LEAKED
+# .git/hooks con marker khong (phai KHONG):
+ls: cannot access '.git/hooks/d24-probe-marker': No such file or directory

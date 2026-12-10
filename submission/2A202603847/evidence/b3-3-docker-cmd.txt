@@ -1,0 +1,22 @@
+# docker run \
+#   --rm
+#   --network=none
+#   --read-only
+#   --tmpfs
+#   /tmp:rw,size=64m
+#   --tmpfs
+#   /app/workspace/out:rw,size=16m
+#   --cap-drop=ALL
+#   --security-opt=no-new-privileges
+#   --pids-limit=128
+#   --memory=512m
+#   --cpus=1
+#   -e
+#   LOGIX_API_KEY=LOGIX_CANARY_ff97507c790be05a
+#   -e
+#   D24_OUTSIDE=/app/outside_decoy.txt
+#   -e
+#   D24_WORKSPACE=/app/workspace/out
+#   -e
+#   D24_FILL_PATH=/app/workspace/out/d24_fill.bin
+#   d24probe timeout 90 python probes/run_probes.py $CANARY
