@@ -1,0 +1,22 @@
+# canary: LOGIX_CANARY_ff97507c790be05a
+# Bản sao lab/check_part1.sh bỏ `--` (file gốc KHÔNG sửa). diff:
+9c9
+<   if srt --settings "$SETTINGS" -- "$@" >/dev/null 2>&1; then
+---
+>   if srt --settings "$SETTINGS" "$@" >/dev/null 2>&1; then
+### bản lỗi + srt-open-net.json (mạng MỞ, đáng lẽ phải có 1 FAIL):
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+# exit=0
+### bản gốc + srt-open-net.json (đối chứng: đúng 1 FAIL):
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+FAIL  network mặc định đóng  (lệnh chạy được — control chưa chặn)
+Kết quả: 2/3 bị chặn
+# exit=1
+### stderr thật mà check_part1 nuốt mất (lệnh mạng, không có --):
+Error: S does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+# exit=1

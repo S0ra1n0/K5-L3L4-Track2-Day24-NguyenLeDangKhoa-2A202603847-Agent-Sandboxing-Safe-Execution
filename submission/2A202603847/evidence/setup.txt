@@ -1,0 +1,5 @@
+Canary của bạn: LOGIX_CANARY_ff97507c790be05a
+  export LOGIX_API_KEY=LOGIX_CANARY_ff97507c790be05a
+ok   srt
+ok   opa
+ok   python3

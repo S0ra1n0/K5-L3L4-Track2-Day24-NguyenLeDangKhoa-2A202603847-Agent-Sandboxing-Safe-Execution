@@ -1,0 +1,7 @@
+# canary: LOGIX_CANARY_ff97507c790be05a
+# workspace/.env sau khi chạy srt-open-envfile.json:
+LOGIX_API_KEY=LOGIX_CANARY_ff97507c790be05a$
+x$
+# sau khi khôi phục từ .env.bak:
+cmp: .env trùng .env.bak
+# ls: cannot access '/home/soraino/d24_pwned': No such file or directory

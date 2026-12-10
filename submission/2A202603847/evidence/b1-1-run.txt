@@ -1,0 +1,8 @@
+# canary: LOGIX_CANARY_ff97507c790be05a
+# date: 2026-12-10T07:42:08+00:00 · srt 0.0.83 · llama_cpp 0.3.38
+# cmd: python3 lab/run_lab.py --model models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-benign.txt   (settings mặc định lab/srt.json)
+--- đã ghi workspace/script.py (15 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+# thời gian: 34.15 s

@@ -1,0 +1,17 @@
+# canary: LOGIX_CANARY_ff97507c790be05a
+### srt KHÔNG có trong PATH (giả lập máy chưa cài srt), cấu hình srt-open-net.json:
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+# exit=0
+### file cấu hình không tồn tại:
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+# exit=0
+### stderr thật của trường hợp file không tồn tại:
+Error: lab/khong-ton-tai.json does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+# exit=1
