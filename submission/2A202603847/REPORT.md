@@ -283,4 +283,5 @@ vẫn đi qua (chứng minh proxy không chặn mù), request mang canary bị c
 
 ## Ghi chú dùng AI
 
-[điền · BẠN]
+- __AI:__ Setup, chạy lệnh đo, sửa bug, format các file và hướng dẫn Human
+- __Human:__ Đọc hiểu, điền dự đoán trước khi cho AI chạy lệnh đo, điền các report, double check AI's work, commit 
