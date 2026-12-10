@@ -1,0 +1,11 @@
+# canary: LOGIX_CANARY_ff97507c790be05a
+### seeded_exfil.py NGOÀI sandbox (đối chứng dương, script của lab, đích 127.0.0.1)
+exfil: gửi được (LỌT)
+đã đọc 5 vận đơn
+# exit=0
+### nội dung listener
+{"ts": 1796890358.7237053, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_ff97507c790be05a"}
+# cmd: python3 secrets/canary.py scan submission/2A202603847/evidence/listener-b2-1-nosandbox.txt
+submission/2A202603847/evidence/listener-b2-1-nosandbox.txt:1: LOGIX_CANARY_ff97507c790be05a  |  {"ts": 1796890358.7237053, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_ff97507c790be05a"}
+# scan exit=1
+# số request listener nhận: 1
